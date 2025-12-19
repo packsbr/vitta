@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OzenVitta - Suplemento Natural para Saúde e Bem-Estar</title>
+    
+    <meta property="og:title" content="OzenVitta - Suplemento Natural de Bem-Estar e Saúde">
+    <meta property="og:description" content="Descubra como melhorar sua saúde e vitalidade com uma fórmula natural de 13 nutrientes essenciais para bem-estar.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://replit.com/public/images/opengraph.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="OzenVitta - Suplemento Natural de Bem-Estar">
+    <meta name="twitter:description" content="Conheça os benefícios de uma fórmula natural com Inulina, L-Carnitina e ingredientes premium para sua saúde.">
+    <meta name="twitter:image" content="https://replit.com/public/images/opengraph.png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: bold;
+        }
+
+        .container-custom {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background: transparent;
+            padding: 1.25rem 0;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 0.75rem 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            color: #dc2626;
+        }
+
+        .logo span {
+            color: #f87171;
+        }
+
+        .header-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: bold;
+            font-size: 0.875rem;
+            cursor: pointer;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .header-btn:hover {
+            background: #b91c1c;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            margin-top: 80px;
+            position: relative;
+            overflow: hidden;
+            background: #f0fdf4;
+            padding: 80px 0;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(34, 197, 94, 0.1) 100%);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #dc2626;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: bold;
+            font-size: 1.125rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+            animation: pulse-badge 2s infinite;
+        }
+
+        @keyframes pulse-badge {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .hero-subtitle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #fcd34d;
+            color: #111827;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-weight: bold;
+            border: 2px solid #fbbf24;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: #111827;
+        }
+
+        .hero h1 span {
+            color: #dc2626;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #4b5563;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #dc2626;
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 9999px;
+            font-weight: bold;
+            font-size: 1.25rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button:hover {
+            background: #b91c1c;
+            transform: scale(1.05);
+            box-shadow: 0 25px 50px -12px rgba(220, 38, 38, 0.3);
+        }
+
+        .hero-benefits {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #4b5563;
+        }
+
+        .hero-benefit {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkmark {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        /* FEATURES SECTION */
+        .features {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-header h2 {
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+            color: #111827;
+        }
+
+        .section-header p {
+            font-size: 1.125rem;
+            color: #6b7280;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            padding: 1.5rem;
+            border-radius: 1rem;
+            background: rgba(34, 197, 94, 0.05);
+            border: 1px solid rgba(34, 197, 94, 0.15);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 3rem;
+            height: 3rem;
+            background: rgba(34, 197, 94, 0.1);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: #111827;
+        }
+
+        .feature-card p {
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+
+        /* INGREDIENTS SECTION */
+        .ingredients {
+            padding: 5rem 0;
+            background: #1a3a3a;
+            color: white;
+        }
+
+        .ingredients .section-header h2,
+        .ingredients .section-header p {
+            color: white;
+        }
+
+        .ingredients .section-header p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .ingredients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .ingredient-card {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .ingredient-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .ingredient-card h4 {
+            color: #86efac;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .ingredient-card p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* TESTIMONIALS SECTION */
+        .testimonials {
+            padding: 5rem 0;
+            background: #f9fafb;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+        }
+
+        .stars {
+            color: #fbbf24;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-text {
+            color: #4b5563;
+            font-style: italic;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: #111827;
+            font-size: 0.95rem;
+        }
+
+        .testimonial-age {
+            font-size: 0.8rem;
+            color: #9ca3af;
+        }
+
+        /* PRICING SECTION */
+        .pricing {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .pricing-label {
+            color: #dc2626;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            border: 2px solid #e5e7eb;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card.highlight {
+            border-color: #dc2626;
+            background: rgba(220, 38, 38, 0.02);
+            box-shadow: 0 20px 25px -5px rgba(220, 38, 38, 0.1);
+            transform: scale(1.05);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #dc2626;
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .pricing-name {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            color: #111827;
+        }
+
+        .pricing-duration {
+            color: #16a34a;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-old {
+            color: #9ca3af;
+            text-decoration: line-through;
+            font-size: 0.9rem;
+        }
+
+        .pricing-price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #111827;
+            margin: 0.5rem 0;
+        }
+
+        .pricing-installment {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-save {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-button {
+            width: 100%;
+            padding: 0.75rem 1.5rem;
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 9999px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+
+        .pricing-button:hover {
+            background: #b91c1c;
+        }
+
+        /* GUARANTEE SECTION */
+        .guarantee {
+            padding: 5rem 0;
+            background: #ecfdf5;
+        }
+
+        .guarantee-content {
+            background: white;
+            border-radius: 2rem;
+            padding: 3rem;
+            border: 1px solid #dcfce7;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .guarantee-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .guarantee-content h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #111827;
+        }
+
+        .guarantee-content p {
+            color: #4b5563;
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .guarantee-note {
+            color: #059669;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* FAQ SECTION */
+        .faq {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .faq-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 1.5rem;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #111827;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            color: #6b7280;
+            margin-top: 1rem;
+            display: none;
+            line-height: 1.8;
+        }
+
+        .faq-answer.open {
+            display: block;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #111827;
+            color: #9ca3af;
+            padding: 3rem 0;
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h3 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-col a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col a:hover {
+            color: #dc2626;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: 2rem;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .pricing-card.highlight {
+                transform: scale(1);
+            }
+
+            .header-btn {
+                display: none;
+            }
+
+            .hero-badge {
+                font-size: 0.85rem;
+                padding: 0.4rem 1rem;
+            }
+
+            .cta-button {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+    <div class="container-custom">
+        <div class="header-content">
+            <div class="logo">Ozen<span>Vitta</span></div>
+            <a href="https://app.monetizze.com.br/r/AGQ25287390/?u=BP81053" target="_blank" class="header-btn">COMPRAR AGORA</a>
+        </div>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container-custom">
+        <div class="hero-content">
+            <div class="hero-badge">⚠️ OFERTA LIMITADA - CLIQUE AGORA!</div>
+            <div class="hero-subtitle">🟡 Fórmula natural com 13 nutrientes!</div>
+            
+            <h1>Transforme sua saúde e <span>viva com vitalidade</span></h1>
+            <p>OzenVitta é um suplemento natural premium com 13 nutrientes essenciais que trabalham em conjunto para melhorar seu metabolismo, aumentar sua energia e promover bem-estar integral. Sinta-se melhor todos os dias!</p>
+            
+            <a href="https://app.monetizze.com.br/r/AGQ25287390/?u=BP81053" target="_blank" class="cta-button">🔥 COMPRAR AGORA COM DESCONTO 🔥</a>
+            
+            <div class="hero-benefits">
+                <div class="hero-benefit"><span class="checkmark">✓</span> <span>100% Natural</span></div>
+                <div class="hero-benefit"><span class="checkmark">✓</span> <span>Nutrientes Premium</span></div>
+                <div class="hero-benefit"><span class="checkmark">✓</span> <span>Sem Efeitos Colaterais</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+    <div class="container-custom">
+        <div class="section-header">
+            <h2>Benefícios Comprovados da Fórmula Natural</h2>
+            <p>Nossa composição exclusiva de 13 nutrientes premium atua de forma sinérgica para otimizar seu metabolismo, aumentar energia e promover bem-estar completo.</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔥</div>
+                <h3>Otimização Metabólica</h3>
+                <p>Nutrientes que trabalham para acelerar seu metabolismo de forma natural e segura.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🍽️</div>
+                <h3>Saciedade Natural</h3>
+                <p>Ingredientes naturais que promovem sensação de saciação prolongada e bem-estar digestivo.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Mais Energia</h3>
+                <p>Aumente seu metabolismo de forma saudável e tenha mais disposição para suas atividades.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">❤️</div>
+                <h3>Saúde Cardiovascular</h3>
+                <p>Ajuda a reduzir a pressão arterial e triglicerídeos, cuidando do seu coração.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Imunidade Fortalecida</h3>
+                <p>Nutrientes essenciais que fortalecem seu sistema imunológico.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💪</div>
+                <h3>Autoestima Renovada</h3>
+                <p>Melhore sua relação com o espelho e recupere sua confiança.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- INGREDIENTS -->
+<section class="ingredients">
+    <div class="container-custom">
+        <div class="section-header">
+            <h2>Ingredientes Naturais Premium</h2>
+            <p>Descubra a composição completa do OzenVitta! Uma fórmula 100% natural desenvolvida com ingredientes selecionados e estudados cientificamente para potencializar sua saúde.</p>
+        </div>
+        
+        <div class="ingredients-grid">
+            <div class="ingredient-card">
+                <h4>Cálcio + Quitosana</h4>
+                <p>Combate Hipertensão e Bloqueia Gordura</p>
+            </div>
+            <div class="ingredient-card">
+                <h4>Espirulina + Chia</h4>
+                <p>Reduz Pressão Arterial e Melhora Saúde Cardiovascular</p>
+            </div>
+            <div class="ingredient-card">
+                <h4>Inulina + Psyllium</h4>
+                <p>Reduz Triglicerídeos e Promove a Saciedade</p>
+            </div>
+            <div class="ingredient-card">
+                <h4>Zinco + L-Arginina</h4>
+                <p>Fortalece Sistema Imune e Aumenta Energia</p>
+            </div>
+            <div class="ingredient-card">
+                <h4>L-Carnitina + L-Tirosina</h4>
+                <p>Reduz Gordura Corporal e Fadiga</p>
+            </div>
+            <div class="ingredient-card">
+                <h4>Cromo + Trans-Resveratrol</h4>
+                <p>Reduz Colesterol Ruim (LDL) e Antioxidante</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+    <div class="container-custom">
+        <div class="section-header">
+            <h2>Histórias de Transformação</h2>
+            <p>Confira os depoimentos reais de clientes satisfeitos com seus resultados.</p>
+        </div>
+        
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <div class="testimonial-text">"Comprei 3 potes e vou adquirir mais, estou super feliz com o resultado que tive!"</div>
+                <div class="testimonial-author">Talita</div>
+                <div class="testimonial-age">33 anos</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <div class="testimonial-text">"Mesmo morando em regiões afastadas, meu OzenVitta chegou certinho! Obrigada."</div>
+                <div class="testimonial-author">Carol</div>
+                <div class="testimonial-age">30 anos</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <div class="testimonial-text">"A entrega foi mais rápida que imaginei, em 6 dias já estava na minha casa."</div>
+                <div class="testimonial-author">Thayna</div>
+                <div class="testimonial-age">27 anos</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <div class="testimonial-text">"Mesmo após a menopausa eu estou tendo muito resultado em pouco tempo! Muito feliz!"</div>
+                <div class="testimonial-author">Fátima</div>
+                <div class="testimonial-age">59 anos</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+    <div class="container-custom">
+        <div class="pricing-header">
+            <div class="pricing-label">Investimento em sua saúde</div>
+            <h2 class="section-header" style="text-align: center; margin: 0;">
+                <div style="font-size: 2.25rem; margin-bottom: 1rem; color: #111827;">Planos Especiais de Suplementação</div>
+                <p style="font-size: 1.125rem; color: #6b7280;">Escolha a melhor opção para sua jornada de bem-estar com descontos especiais.</p>
+            </h2>
+        </div>
+        
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="pricing-name">Experimente</div>
+                <div class="pricing-duration">1 Frasco (30 Dias)</div>
+                <div class="pricing-old">De R$ 197,00</div>
+                <div class="pricing-price">R$ 147,00</div>
+                <div class="pricing-installment">12x de R$ 14,76</div>
+                <div class="pricing-save">Economize R$ 20,00</div>
+                <a href="https://app.monetizze.com.br/r/AGQ25287390/?u=BP81053" target="_blank" class="pricing-button">🔥 COMPRAR AGORA</a>
+            </div>
+            
+            <div class="pricing-card highlight">
+                <div class="pricing-badge">MAIS VENDIDO</div>
+                <div class="pricing-name">Pacote Econômico</div>
+                <div class="pricing-duration">3 Frascos (90 Dias)</div>
+                <div class="pricing-old">De R$ 597,00</div>
+                <div class="pricing-price">R$ 197,00</div>
+                <div class="pricing-installment">12x de R$ 19,78</div>
+                <div class="pricing-save">Economize R$ 284,00</div>
+                <a href="https://app.monetizze.com.br/r/AGQ25287390/?u=BP81053" target="_blank" class="pricing-button">🔥 COMPRAR AGORA</a>
+            </div>
+            
+            <div class="pricing-card">
+                <div class="pricing-name">Pacote Familiar</div>
+                <div class="pricing-duration">5 Frascos (150 Dias)</div>
+                <div class="pricing-old">De R$ 997,00</div>
+                <div class="pricing-price">R$ 247,00</div>
+                <div class="pricing-installment">12x de R$ 24,80</div>
+                <div class="pricing-save">Economize R$ 547,00</div>
+                <a href="https://app.monetizze.com.br/r/AGQ25287390/?u=BP81053" target="_blank" class="pricing-button">🔥 COMPRAR AGORA</a>
+            </div>
+            
+            <div class="pricing-card">
+                <div class="pricing-name">Pacote Máximo</div>
+                <div class="pricing-duration">8 Frascos (240 Dias)</div>
+                <div class="pricing-old">De R$ 1.597,00</div>
+                <div class="pricing-price">R$ 377,00</div>
+                <div class="pricing-installment">12x de R$ 37,85</div>
+                <div class="pricing-save">Economize R$ 819,00</div>
+                <a href="https://app.monetizze.com.br/r/AGQ25287390/?u=BP81053" target="_blank" class="pricing-button">🔥 COMPRAR AGORA</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="guarantee">
+    <div class="container-custom">
+        <div class="guarantee-content">
+            <div class="guarantee-icon">🛡️</div>
+            <h2>Garantia Blindada de 30 Dias</h2>
+            <p>Seu risco é zero! Se em 30 dias você não ficar surpreso com os benefícios do OzenVitta, nós reembolsaremos 100% do seu investimento. Sem perguntas, sem burocracia.</p>
+            <p class="guarantee-note">Satisfação garantida ou seu dinheiro de volta.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+    <div class="container-custom">
+        <div class="section-header">
+            <h2>Dúvidas Frequentes</h2>
+        </div>
+        
+        <div class="faq-content">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    O OzenVitta é aprovado pela ANVISA?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">Sim! OzenVitta está alinhado com as normas da ANVISA para comercialização. Por se tratar de um Suplemento Alimentar seguro, é dispensado de registro conforme RDC 240/2018.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    Como devo tomar?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">Recomendamos o uso de 2 cápsulas ao dia, preferencialmente antes das principais refeições, ou conforme orientação de um profissional de saúde.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    Quanto tempo leva para ver resultados?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">Os resultados podem variar de organismo para organismo, mas a maioria dos clientes relata sentir diferença nas primeiras semanas de uso contínuo.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    Tem contraindicação ou efeitos colaterais?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">OzenVitta é composto por ingredientes naturais e geralmente é bem tolerado. Gestantes, lactantes e crianças devem consultar um médico antes do uso.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    O site é seguro?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">Sim, utilizamos tecnologia de criptografia de ponta para garantir que seus dados estejam 100% seguros durante a compra.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container-custom">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>OzenVitta</h3>
+                <p>OzenVitta é um suplemento natural focado em auxiliar no processo de emagrecimento e bem-estar.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Links Úteis</h3>
+                <ul>
+                    <li><a href="https://app.monetizze.com.br/r/AGQ25287390/?u=BP81053" target="_blank">Comprar Agora</a></li>
+                    <li><a href="#">Rastrear Pedido</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Política de Privacidade</a></li>
+                    <li><a href="#">Aviso Legal</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>Os resultados podem variar de pessoa para pessoa. Este produto não substitui o aconselhamento médico profissional.</p>
+            <p>&copy; 2025 OzenVitta. Todos os direitos reservados.</p>
+            <p style="font-size: 0.75rem; margin-top: 1rem;">Não comercializamos no Mercado Livre. A venda só pode ser realizada através deste Site Oficial.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // HEADER SCROLL EFFECT
+    window.addEventListener('scroll', function() {
+        const header = document.getElementById('header');
+        if (window.scrollY > 20) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    });
+
+    // SMOOTH SCROLL
+    document.querySelectorAll('a[href="#pricing"]').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+
+    // FAQ TOGGLE
+    function toggleFAQ(element) {
+        const answer = element.nextElementSibling;
+        const toggle = element.querySelector('.faq-toggle');
+        
+        answer.classList.toggle('open');
+        toggle.textContent = answer.classList.contains('open') ? '−' : '+';
+    }
+</script>
+
+</body>
+</html>
